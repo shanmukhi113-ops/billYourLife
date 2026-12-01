@@ -37,9 +37,9 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:4px solid 
 #add{display:grid;grid-template-columns:1fr 58px 62px auto;gap:6px;margin-top:12px}
 #add input{margin:0;padding:8px;font-size:.85rem}
 #add button{background:var(--ink);color:var(--sun);font:700 .9rem 'Space Grotesk';border:3px solid var(--ink);padding:0 12px;cursor:pointer}
-.stage{position:sticky;top:16px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.paper-wrap{max-height:calc(100vh - 110px);overflow:auto;padding:14px 18px 24px;width:100%;display:flex;justify-content:center}
-#receipt{width:340px;background:var(--paper);color:#222;font-family:var(--rf);padding:26px 22px 34px;position:relative;
+.stage{display:flex;flex-direction:column;align-items:center;gap:20px;min-width:0}
+#capture{display:flex;justify-content:center;align-items:flex-start;max-width:100%;padding:24px 28px 40px;background-color:#FF4B2B;background-image:radial-gradient(rgba(27,26,23,.22) 1.4px,transparent 1.6px);background-size:14px 14px}
+#receipt{width:var(--w,340px);max-width:100%;height:auto;background:var(--paper);color:#222;font-family:var(--rf);padding:26px 22px 34px;position:relative;
  box-shadow:8px 8px 0 var(--ink);transform:rotate(1.2deg);font-size:15px;line-height:1.35}
 #receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;
  background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/14px 10px}
@@ -55,12 +55,12 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:4px solid 
 .bars i{display:block;background:#222;margin-right:2px}
 .stamp{position:absolute;right:14px;top:46%;font-family:'Rubik Mono One',sans-serif;font-size:1.05rem;color:var(--red);
  border:4px solid var(--red);padding:4px 10px;transform:rotate(-14deg);opacity:.82;background:transparent}
-.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:sticky;bottom:14px;z-index:5}
 .actions button{font:700 1rem 'Space Grotesk';padding:12px 18px;border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .12s}
 .actions button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .actions .big{background:var(--sun)}.wa{background:#6BE38F!important}.ig{background:#FF8FD0!important}.li{background:#8CC4FF!important}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--sun);padding:12px 18px;font-weight:700;
  border:3px solid var(--sun);transition:transform .3s;z-index:9;max-width:90vw}
 #toast.show{transform:translate(-50%,0)}
-@media(max-width:860px){main{grid-template-columns:1fr}.stage{position:static}.paper-wrap{max-height:none}.by{position:static;display:inline-block;margin-top:14px}}
+@media(max-width:860px){main{grid-template-columns:1fr}.by{position:static;display:inline-block;margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
