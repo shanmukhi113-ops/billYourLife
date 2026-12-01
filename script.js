@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const MULT = { week: 1, month: 4, year: 52 };
 const BASE = [["Coffee cups",9,3],["Doomscrolling hours",14,2],["Meetings that could be emails",6,4],["2am snacks",2,3],
   ["Workouts skipped",3,5],["Good sleeps (credit)",4,-6],["Bugs squashed (credit)",7,-3],["Compliments given (credit)",5,-2]];
-const S = { period:"week", paper:"#FFF6E0", font:"'Special Elite'", items:[] };
+const S = { period:"week", paper:"#FFF6E0", font:"'Special Elite'", width:"340", items:[] };
 let uid = 0;
 S.items = BASE.map(([name,b,price]) => ({ id:uid++, name, base:b, qty:b, price, on:true }));
 
@@ -47,6 +47,7 @@ function renderReceipt() {
   const r = $("#receipt");
   r.className = S.font.includes("VT") ? "f-vt" : S.font.includes("Caveat") ? "f-ca" : "";
   r.style.setProperty("--paper", S.paper);
+  r.style.setProperty("--w", S.width + "px");
   r.style.setProperty("--rf", S.font + ", monospace");
   r.innerHTML = `
     <div class="r-shop">${esc(shop)}</div>
@@ -73,7 +74,7 @@ function pick(group, attr, key) {
     S[key] = b.dataset[attr]; renderReceipt();
   });
 }
-pick("#papers", "v", "paper"); pick("#fonts", "v", "font");
+pick("#papers", "v", "paper"); pick("#fonts", "v", "font"); pick("#widths", "v", "width");
 
 $("#period").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -103,7 +104,9 @@ $("#add").addEventListener("submit", e => {
 
 async function snap() {
   if (!window.html2canvas) { toast("Image tool didn’t load. Check your connection."); return null; }
-  const c = await html2canvas($("#receipt"), { scale: 3, backgroundColor: null, useCORS: true });
+  await document.fonts.ready;
+  const el = $("#capture"), sc = Math.min(3, 14000 / el.offsetHeight);
+  const c = await html2canvas(el, { scale: sc, backgroundColor: "#FF4B2B", useCORS: true, scrollX: -window.scrollX, scrollY: -window.scrollY });
   return new Promise(r => c.toBlob(r, "image/png"));
 }
 function save(blob) {
