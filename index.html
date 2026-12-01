@@ -47,6 +47,11 @@
         <button data-v="'VT323'">Dot-matrix</button>
         <button data-v="'Caveat'">Scribble</button>
       </div>
+      <div class="seg small" id="widths">
+        <button data-v="290">Slim bill</button>
+        <button data-v="340" class="on">Regular bill</button>
+        <button data-v="420">Wide bill</button>
+      </div>
       <div class="two">
         <label>Currency
           <select id="cur"><option>₹</option><option>$</option><option>€</option><option>£</option><option>✦</option><option>pts</option></select>
@@ -72,7 +77,7 @@
   </section>
 
   <section class="stage">
-    <div class="paper-wrap"><div id="receipt"></div></div>
+    <div id="capture"><div id="receipt"></div></div>
     <div class="actions">
       <button class="big" id="dl">Download PNG</button>
       <button id="wa" class="wa">WhatsApp</button>
